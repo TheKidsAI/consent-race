@@ -1,0 +1,37 @@
+# Can you break your AI app?
+
+A parent switches off voice in a fictional reading app. The first provider has failed. The backup worker just checked permission, then waited for a database write. Does it still send?
+
+**Open index.html in a browser.** Pick the moment, make a prediction, then expand the trace. Everything runs locally. No audio, account, model or API key needed.
+
+## Run the same experiment in Node.js
+
+Use Node 20 or newer. No install step.
+
+    node cli.mjs
+    npm test
+    node cli.mjs --check
+
+The demo deliberately shows failures. The check runs the adapter in worker.mjs. Add --json for a machine-readable trace. In check mode, 0 means all cases passed, 1 means an assertion failed and 2 means a worker exception or invalid option.
+
+## Spoiler
+
+| Last permission check | Opt out in queue | During provider failure | During final write | No opt-out |
+| --- | --- | --- | --- | --- |
+| Enqueue | Sent | Sent | Sent | Sent |
+| Before retry | Stopped | Stopped | Sent | Sent |
+| Dispatch | Stopped | Stopped | Stopped | Sent |
+
+Reading must continue exactly once in every case. The final column catches a worker that simply disables voice for everyone.
+
+## Try your own decision logic
+
+In worker.mjs move the read above the final pause, save the result in a variable and use it to decide whether to send. Run the check again. Which case goes red?
+
+To adapt your code, extract its decision logic and inject the fake operations. Await pause("queue"), pause("retry"), then pause("handoff") once each in order. Use read() for current permission, sendVoice() for the simulated dispatch after handoff and keepReading() for the fallback. Finish all work before returning. Never connect live providers or supply user data.
+
+This models one worker with an authoritative read and a synchronous fake send. It cannot prove production safety or compliance. Cached reads, concurrent workers and remote calls can reopen the gap. In production, consider where the receiving service can enforce a permission version before accepting work.
+
+[Explore the KidRail scenarios](https://kidrail.thekidsai.com/release-check/timing?utm_source=github&utm_campaign=voice_retry#fallback-send) · [Read the walkthrough](https://dev.to/thekidsai/the-consent-check-passed-one-await-later-it-was-wrong-4e4k)
+
+Built by TheKidsAI, makers of KidRail. MIT licensed.

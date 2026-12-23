@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Can you break your AI app? · KidRail</title>
+<link rel="stylesheet" href="style.css"><script defer src="race.js"></script><script defer src="app.js"></script>
+</head><body><main>
+<header><strong><b>K<span>•</span></b> KidRail</strong><small>THEKIDSAI &nbsp; / &nbsp; CONSENT RACE</small></header>
+<section><small>FICTIONAL READING APP</small>
+<h1>Can you break<br>your <em>AI app?</em></h1>
+<p>A parent turns off voice while a request waits. The app checks permission before every retry. Does the request still go through?</p></section>
+<div class="grid">
+<div class="panel"><small>01 &nbsp; / &nbsp; CHOOSE YOUR TIMING</small>
+<label for="moment">When does the parent opt out?</label>
+<select id="moment"><option value="queue">While the job is queued</option><option value="retry">While the provider fails</option><option value="handoff" selected>During the final database write</option><option value="">Never · check normal delivery</option></select>
+<div class="code" aria-label="Worker pseudocode"><div data-at="queue">await queue()</div><div data-at="retry">await primaryFailure()</div><div>allowed = readPermission()</div><div data-at="handoff">await recordDecision()</div><div>if (allowed) sendVoice()</div><div>keepReading()</div></div>
+<div class="hint" id="hint"></div></div>
+<div class="panel answer"><small>02 &nbsp; / &nbsp; PREDICT THE RESULT</small><h2>Does the backup get the request?</h2>
+<div class="choices"><button id="yes">Yes, sent</button><button id="no">No, stopped</button></div>
+<div id="result" aria-live="polite"><p>Pick an answer to run all three strategies.</p></div>
+<button id="copy" hidden>Copy my result</button>
+<div id="discussion" hidden><a id="hunt" href="https://www.producthunt.com/products/kidrail" rel="noopener noreferrer" target="_blank">Discuss KidRail on Product Hunt ↗</a></div>
+</div></div>
+<details id="trace" hidden><summary>See what happened, step by step</summary><ol></ol></details>
+<footer><span>Runs locally. No audio or account needed.</span><a href="https://kidrail.thekidsai.com/release-check/timing?utm_source=github&amp;utm_campaign=voice_retry#fallback-send" target="_blank" rel="noopener noreferrer">Explore six scenarios in KidRail ↗</a></footer>
+</main></body></html>

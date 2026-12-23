@@ -1,0 +1,13 @@
+{
+  "name": "consent-race",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A deterministic consent race challenge for queued AI work",
+  "license": "MIT",
+  "engines": {"node": ">=20"},
+  "scripts": {
+    "start": "node cli.mjs",
+    "check": "node cli.mjs --check",
+    "test": "node --test test.mjs"
+  }
+}
