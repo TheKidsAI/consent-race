@@ -4,10 +4,14 @@
   "private": true,
   "description": "A deterministic consent race challenge for queued AI work",
   "license": "MIT",
-  "engines": {"node": ">=20"},
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node cli.mjs",
     "check": "node cli.mjs --check",
-    "test": "node --test test.mjs"
+    "test": "node --test test.mjs release.test.mjs",
+    "release-check": "node release.mjs",
+    "watch": "node --watch release.mjs"
   }
 }

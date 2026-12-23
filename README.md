@@ -4,6 +4,8 @@ A parent switches off voice in a fictional reading app. The first provider has f
 
 **[Play both levels](https://thekidsai.github.io/consent-race/)** or open index.html offline. Find the missing positive control, then unlock the timing trap. The original standalone [timing simulator](https://thekidsai.github.io/consent-race/timing.html) also remains available. Pick the moment, make a prediction, then expand the trace. Everything runs locally. No audio, account, model or API key needed.
 
+[Try the KidRail app](https://kidrail.thekidsai.com/release-check/timing?utm_source=github&utm_campaign=voice_retry#fallback-send) · [Compare two releases locally](#did-this-release-bring-the-bug-back)
+
 ## Run the same experiment in Node.js
 
 Use Node 20 or newer. No install step.
@@ -13,6 +15,23 @@ Use Node 20 or newer. No install step.
     node cli.mjs --check
 
 The demo deliberately shows failures. The check runs the adapter in worker.mjs. Add --json for a machine-readable trace. In check mode, 0 means all cases passed, 1 means an assertion failed and 2 means a worker exception or invalid option.
+
+## Did this release bring the bug back?
+
+Run the same four cases against your own code. Start with a local rehearsal from this directory.
+
+    mkdir -p .local
+    cp worker.mjs .local/previous.mjs
+    cp worker.mjs .local/current.mjs
+    npm run watch -- .local/current.mjs .local/previous.mjs
+
+In current.mjs, save read() just before the handoff pause and use that saved value after it. Save the file. Look for **REGRESSION handoff** and the sequence that caused it. Move the read back and save again. Stop with Ctrl+C.
+
+For a real release, use the adapter contract below and import the decision logic from each corresponding build. Two copies importing the same live module won't preserve the old behavior. Use trusted, offline fixtures only. Node executes these modules with your permissions. Keep private adapters out of public repositories.
+
+    node release.mjs ../app/current.mjs ../previous/adapter.mjs
+
+Run this in your private CI after building both versions. Set a job timeout. With only the first path, you still get the four checks. Any current failure blocks the release, even if it failed last time. Exit 0 means pass, 1 means a failing case, 2 means setup or execution failed. The runner writes no history. Keep the last passing build in your own CI.
 
 ## Can a broken worker pass all three opt-out checks?
 
