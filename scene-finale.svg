@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="400" viewBox="0 0 720 400" fill="none">
+<title>A luminous open gateway and two completed checks</title>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="720" y2="400" gradientUnits="userSpaceOnUse"><stop stop-color="#101026"/><stop offset=".6" stop-color="#262058"/><stop offset="1" stop-color="#13112B"/></linearGradient><radialGradient id="sun" cx="0" cy="0" r="1" gradientTransform="translate(425 170) rotate(90) scale(205 300)" gradientUnits="userSpaceOnUse"><stop stop-color="#BB91FF" stop-opacity=".85"/><stop offset=".5" stop-color="#8868F1" stop-opacity=".32"/><stop offset="1" stop-color="#4833B4" stop-opacity="0"/></radialGradient><linearGradient id="path" x1="420" y1="183" x2="420" y2="400" gradientUnits="userSpaceOnUse"><stop stop-color="#D5BEFF" stop-opacity=".8"/><stop offset=".72" stop-color="#5F43B2" stop-opacity=".35"/><stop offset="1" stop-color="#242044" stop-opacity=".05"/></linearGradient><linearGradient id="gate" x1="347" y1="73" x2="511" y2="286" gradientUnits="userSpaceOnUse"><stop stop-color="#DCC5FF"/><stop offset=".5" stop-color="#9A78FF"/><stop offset="1" stop-color="#6E4DD6"/></linearGradient><filter id="b"><feGaussianBlur stdDeviation="13"/></filter><filter id="soft"><feGaussianBlur stdDeviation="4"/></filter></defs>
+<rect width="720" height="400" fill="url(#bg)"/><ellipse cx="425" cy="180" rx="300" ry="205" fill="url(#sun)"/>
+<circle cx="425" cy="180" r="97" stroke="#E4D5FF" stroke-opacity=".12"/><circle cx="425" cy="180" r="122" stroke="#E4D5FF" stroke-opacity=".09"/>
+<path d="M0 302 308 211 408 191 533 221 720 287V400H0Z" fill="#19152F"/>
+<path d="m403 211 50 0 181 189H220Z" fill="url(#path)" stroke="#9F86F1" stroke-opacity=".6"/>
+<path d="m418 211-65 189m87-189 62 189" stroke="#E1D2FF" stroke-opacity=".42" stroke-width="2"/>
+<g opacity=".3" stroke="#BAA2FF" stroke-width="1"><path d="M0 350 370 218 720 341"/><path d="M0 376 400 222 720 371"/><path d="M0 399 720 399"/></g>
+<path d="M347 257V130Q347 78 399 63Q453 47 490 86Q512 109 512 141V257" stroke="#B59BFF" stroke-opacity=".75" stroke-width="23" filter="url(#b)"/>
+<path d="M347 257V130Q347 78 399 63Q453 47 490 86Q512 109 512 141V257" stroke="#4A347F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M347 257V130Q347 78 399 63Q453 47 490 86Q512 109 512 141V257" stroke="url(#gate)" stroke-width="4" stroke-linecap="round"/>
+<path d="M362 248V134Q362 86 409 72Q452 60 482 91Q497 109 497 143V248" stroke="#F1DCFF" stroke-opacity=".65" stroke-width="1.7"/>
+<path d="M377 246V147Q377 100 425 93Q476 94 480 143V246Z" fill="#E5D0FF" fill-opacity=".1"/>
+<ellipse cx="430" cy="264" rx="78" ry="17" fill="#C6A6FF" opacity=".35" filter="url(#b)"/>
+<path d="M430 171v-16m-9 8h18M430 206v-10m-6 5h12" stroke="#FFF0FF" stroke-width="2" stroke-linecap="round" opacity=".72"/>
+<g transform="translate(220 158)"><rect x="0" y="0" width="77" height="77" rx="20" fill="#272348" stroke="#93D6BC" stroke-opacity=".6"/><circle cx="38.5" cy="38.5" r="23" fill="#1D4A46"/><path d="m27 39 8 8 17-20" stroke="#78F4BD" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="39" cy="38" r="29" stroke="#8BF5C2" stroke-opacity=".33" stroke-width="1.4"/></g>
+<g transform="translate(552 158)"><rect x="0" y="0" width="77" height="77" rx="20" fill="#272348" stroke="#93D6BC" stroke-opacity=".6"/><circle cx="38.5" cy="38.5" r="23" fill="#1D4A46"/><path d="m27 39 8 8 17-20" stroke="#78F4BD" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="39" cy="38" r="29" stroke="#8BF5C2" stroke-opacity=".33" stroke-width="1.4"/></g>
+<path d="M299 198h34m197 0h19" stroke="#B7A3FC" stroke-width="1.6" stroke-dasharray="5 6" opacity=".7"/>
+<g fill="#E8D9FF" opacity=".48"><circle cx="175" cy="104" r="2"/><circle cx="254" cy="82" r="1.5"/><circle cx="338" cy="89" r="1.5"/><circle cx="570" cy="90" r="2"/><circle cx="650" cy="129" r="1.5"/><circle cx="154" cy="266" r="1.8"/><circle cx="643" cy="283" r="1.8"/></g>
+<path d="M322 111h12m-6-6v12M539 107h12m-6-6v12M607 285h11m-5.5-5.5v11" stroke="#F2DAFF" stroke-opacity=".6" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

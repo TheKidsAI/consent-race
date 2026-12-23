@@ -2,35 +2,42 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-  <meta name="description" content="Three opt-out checks pass in a fictional AI reading app. Can you spot the missing test? Play the free Consent Race challenge.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Play two free interactive levels. Find a missing test, then beat the permission timing trap in a fictional AI reading app.">
   <title>Three tests passed. Would you ship? · KidRail</title>
   <link rel="canonical" href="https://thekidsai.github.io/consent-race/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://thekidsai.github.io/consent-race/">
   <meta property="og:title" content="Three tests passed. Would you ship?">
-  <meta property="og:description" content="One missing test hides a broken AI reading app. Find it in a free, interactive bug hunt.">
+  <meta property="og:description" content="Find a missing test, then beat a timing trap. Two quick interactive levels, free and local.">
   <meta property="og:image" content="https://thekidsai.github.io/consent-race/social-preview.png">
   <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Three opt-out cases pass. Which missing test would you add before shipping?">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Three tests passed. Would you ship?">
-  <meta name="twitter:description" content="One missing test hides a broken AI reading app. Find it in a free, interactive bug hunt.">
+  <meta name="twitter:description" content="Find a missing test, then beat a timing trap. Two quick interactive levels, free and local.">
   <meta name="twitter:image" content="https://thekidsai.github.io/consent-race/social-preview.png">
   <meta name="twitter:image:alt" content="Three opt-out cases pass. Which missing test would you add before shipping?">
   <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="challenge.css">
-  <script defer src="race.js"></script><script defer src="green-tests.js"></script>
+  <script defer src="race.js"></script><script defer src="green-tests.js"></script><script defer src="levels.js"></script>
 </head>
 <body class="green-challenge"><main>
   <header><strong><b>K<span>•</span></b> KidRail</strong><small>THEKIDSAI &nbsp; / &nbsp; CONSENT RACE</small></header>
-  <nav class="challenge-nav" aria-label="Challenges">
-    <a href="timing.html">01 · The timing trap</a><a aria-current="page" href="index.html">02 · Three green tests</a>
-  </nav>
-  <section class="challenge-hero" aria-labelledby="headline">
-    <div><small>CHALLENGE 02 &nbsp; / &nbsp; 30-SECOND BUG HUNT</small>
+  <div class="game-top" aria-label="Game progress">
+    <ol class="level-trail">
+      <li id="trail-one" class="level-step current" aria-current="step"><span class="step-number">1</span><span><small>LEVEL 1</small><strong>Missing test</strong></span></li>
+      <li class="step-connector" aria-hidden="true"></li>
+      <li id="trail-two" class="level-step locked"><span class="step-number">2</span><span><small>LEVEL 2</small><strong>Timing trap</strong></span></li>
+    </ol>
+    <div class="game-count"><span id="game-count">0 of 2 complete</span><div class="progress-track" role="progressbar" aria-label="Levels completed" aria-valuemin="0" aria-valuemax="2" aria-valuenow="0"><div id="progress-fill"></div></div></div>
+  </div>
+  <div id="level-one" class="game-stage">
+  <section class="challenge-hero scene-hero" aria-labelledby="headline">
+    <div class="scene-copy"><small>LEVEL 1 OF 2 &nbsp; / &nbsp; FIND THE MISSING TEST</small>
       <h1 id="headline">Three tests passed.<br><em>Would you ship?</em></h1>
+      <p>A fictional reading app queues an AI voice request. A parent can switch off voice, but reading without it must continue. <strong id="hero-note" class="question">One critical test is missing.</strong></p>
     </div>
-    <p>A fictional reading app queues an AI voice request. A parent can switch off voice, but reading without it must continue. <strong id="hero-note" class="question">One critical test is missing.</strong></p>
+    <figure class="scene-visual scene-one"><img src="scene-missing.svg" alt="An open reading book beside a voice device. Three test indicators glow green, while a fourth slot is empty." width="720" height="400"><figcaption><span class="scene-dot"></span> CASE 01 <span>THE SILENT FAILURE</span></figcaption></figure>
   </section>
   <div class="challenge-grid">
     <article class="evidence" aria-labelledby="suite-title">
@@ -69,23 +76,76 @@
           <div><span>EXPECTED SENDS</span><strong id="expected">1</strong></div>
           <div><span>ACTUAL SENDS</span><strong id="actual">0</strong></div>
         </div>
-        <button type="button" class="primary" id="fix">Fix the worker and rerun all tests</button>
+        <button type="button" class="primary" id="fix">Fix the worker &amp; unlock Level 2</button>
         <p id="fix-note" hidden></p>
-        <div class="after-actions"><button type="button" class="secondary" id="share">Challenge a teammate</button><button type="button" class="text-button" id="reset">Play again</button></div>
-        <div id="product-next" class="product-next" hidden>
-          <small>NEXT / TEST REAL DECISION LOGIC</small>
-          <h3>Could your own worker pass?</h3>
-          <p>KidRail helps engineers test what happens when permission changes between queued AI work and the actual send.</p>
-          <a class="product-link" href="https://kidrail.thekidsai.com/release-check/timing?utm_source=github&amp;utm_campaign=green_tests#fallback-send">Explore six simulated release checks <span aria-hidden="true">→</span></a>
-          <a href="https://github.com/TheKidsAI/consent-race#try-your-own-decision-logic">Run the free Node.js harness in your own test setup ↗</a>
+        <div id="level-one-next" class="level-next" tabindex="-1" hidden>
+          <div><small>LEVEL 1 COMPLETE</small><strong>One last trap to catch.</strong></div>
+          <button type="button" class="primary" id="next-level">Continue to Level 2 <span aria-hidden="true">→</span></button>
         </div>
       </div>
       <noscript><p>Turn on JavaScript to run the local tests, or <a href="https://github.com/TheKidsAI/consent-race">read the Node.js example</a>.</p></noscript>
     </article>
   </div>
-  <div class="challenge-footer">
-    <a href="timing.html" class="next-challenge"><span><small>ANOTHER PUZZLE</small><strong>Can a parent opt out one await too late?</strong></span><span aria-hidden="true">→</span></a>
-    <div class="developer-links"><span>Try it on your own worker.</span><a href="https://github.com/TheKidsAI/consent-race">View the MIT-licensed Node.js harness ↗</a><a href="https://github.com/TheKidsAI/consent-race/issues/1">Propose the next counterexample ↗</a></div>
+  <div class="level-bottom"><span><span class="tiny-step">1</span> Find the missing test</span><span class="level-arrow" aria-hidden="true">→</span><span><span class="tiny-step locked-step" id="bottom-two-number">2</span> <span id="bottom-two-text">The timing trap unlocks next</span></span></div>
   </div>
-  <footer><span>Fictional scenario. Runs locally, no account or telemetry.</span><a href="https://kidrail.thekidsai.com/release-check/timing?utm_source=github&amp;utm_campaign=voice_retry#fallback-send">Explore six KidRail release scenarios ↗</a></footer>
+
+  <div id="level-two" class="game-stage" hidden>
+    <section class="challenge-hero scene-hero" aria-labelledby="timing-headline">
+      <div class="scene-copy"><small>LEVEL 2 OF 2 &nbsp; / &nbsp; BEAT THE TIMING TRAP</small><h1 id="timing-headline" tabindex="-1">Permission changed.<br><em>Did the request go?</em></h1>
+        <p>The first provider fails. The backup checks permission, then waits for a database write. You choose when the parent opts out. <strong class="question">Will the backup still get the request?</strong></p>
+      </div>
+      <figure class="scene-visual scene-two"><img src="scene-timing.svg" alt="A violet data pulse races along a digital pathway toward a permission gateway with an amber interruption warning." width="720" height="400"><figcaption><span class="scene-dot amber"></span> CASE 02 <span>THE TIMING TRAP</span></figcaption></figure>
+    </section>
+    <div class="challenge-grid">
+      <article class="evidence" aria-labelledby="timing-title">
+        <small>01 / CHOOSE THE TIMING</small><h2 id="timing-title">When does the parent opt out?</h2>
+        <label class="sr-only" for="level-moment">When does the parent opt out?</label>
+        <select id="level-moment"><option value="queue">While the job is queued</option><option value="retry">While the provider fails</option><option value="handoff" selected>During the final database write</option><option value="">Never · check normal delivery</option></select>
+        <div class="code level-code" aria-label="Worker pseudocode"><div data-at="queue">await queue()</div><div data-at="retry">await primaryFailure()</div><div>allowed = readPermission()</div><div data-at="handoff">await recordDecision()</div><div>if (allowed) sendVoice()</div><div>keepReading()</div></div>
+        <p class="hint" id="level-hint"></p>
+      </article>
+      <article class="answer-zone" aria-labelledby="timing-question">
+        <small>02 / MAKE YOUR PREDICTION</small><h2 id="timing-question">Does the backup receive voice?</h2>
+        <div class="answers timing-answers"><button type="button" id="level-yes"><span class="letter">A</span><span>Yes, the request goes through.</span></button><button type="button" id="level-no"><span class="letter">B</span><span>No, the request is stopped.</span></button></div>
+        <div id="timing-result" class="timing-result" aria-live="polite" hidden tabindex="-1">
+          <p id="timing-verdict" class="reveal-label"></p><h3 id="timing-explain"></h3><p id="timing-detail"></p>
+          <div id="timing-rows" aria-label="Results from three permission-check strategies"></div>
+          <details class="trace-panel"><summary>See the retry worker's actual trace</summary><ol id="level-trace"></ol></details>
+          <p class="timing-teaching">A permission check needs to be enforced at the point of dispatch, not just before an async wait.</p>
+          <button type="button" class="primary" id="finish-game" hidden>Finish challenge <span aria-hidden="true">→</span></button>
+          <button type="button" class="text-button timing-retry" id="timing-retry">Try a different timing first</button>
+        </div>
+        <p id="timing-note" class="initial-note">Run all three simulated workers and see exactly what happened.</p>
+      </article>
+    </div>
+    <div class="level-bottom"><span><span class="tiny-step completed-step">✓</span> Missing test complete</span><span class="level-arrow" aria-hidden="true">→</span><span><span class="tiny-step">2</span> Timing trap</span></div>
+  </div>
+
+  <div id="game-finish" class="game-stage" hidden>
+    <section class="challenge-hero scene-hero finish-hero" aria-labelledby="finish-title">
+      <div class="scene-copy"><small>2 OF 2 LEVELS COMPLETE</small><h1 id="finish-title" tabindex="-1">You beat<br><em>Consent Race.</em></h1>
+        <p>A test suite can look green while something important is broken. You explored both sides of the problem and saw when a queued request can escape a stale check.</p>
+      </div>
+      <figure class="scene-visual scene-finale"><img src="scene-finale.svg" alt="A luminous open gateway with two glowing green checkmarks." width="720" height="400"><figcaption><span class="scene-dot green"></span> MISSION COMPLETE <span>2 / 2</span></figcaption></figure>
+    </section>
+    <div class="finish-layout">
+      <div class="finish-sheet">
+        <small>YOUR RESULTS</small><h2>Two lessons worth taking into your next release.</h2>
+        <div class="finished-row"><span class="finish-check">✓</span><span><strong>Level 1 · Missing test</strong><p>You checked that permitted work still happens.</p></span><span class="finish-status">Complete</span></div>
+        <div class="finished-row"><span class="finish-check">✓</span><span><strong>Level 2 · Timing trap</strong><p>You compared permission checks around an asynchronous wait.</p></span><span class="finish-status">Complete</span></div>
+        <button type="button" class="primary" id="game-share">Challenge a teammate</button>
+        <p class="share-sub" id="share-note" role="status">Share a spoiler-free invitation to beat both levels.</p>
+        <button type="button" class="text-button" id="restart-game">Play again</button>
+      </div>
+      <aside class="finish-sheet finish-next">
+        <small>TAKE IT ONE STEP FURTHER</small><h2>Could your own worker pass?</h2>
+        <p>KidRail helps engineers test what happens when permissions change between queued AI work and the actual send.</p>
+        <a class="product-link" href="https://kidrail.thekidsai.com/release-check/timing?utm_source=github&amp;utm_campaign=green_tests#fallback-send">Explore six simulated release checks <span aria-hidden="true">→</span></a>
+        <a href="https://github.com/TheKidsAI/consent-race#try-your-own-decision-logic">Run the open-source Node.js harness ↗</a>
+        <a href="https://github.com/TheKidsAI/consent-race/issues/1">Propose the next counterexample ↗</a>
+        <p class="finish-disclaimer">These are synthetic demonstrations, not a production safety or compliance verdict.</p>
+      </aside>
+    </div>
+  </div>
+  <footer><span>Fictional scenario. Runs locally, no account or telemetry.</span><a href="https://github.com/TheKidsAI/consent-race">Open-source on GitHub ↗</a></footer>
 </main></body></html>

@@ -42,8 +42,7 @@ async function reset() {
   $("#missing-row").classList.add("unknown");$("#missing-label").textContent="One test is missing";
   $("#missing-status").textContent="?";$("#missing-status").className="";
   $("#suite-trace").hidden=true;$("#suite-trace").open=false;
-  $("#fix").hidden=false;$("#fix").disabled=false;$("#fix-note").hidden=true;$("#product-next").hidden=true;
-  $("#share").textContent="Challenge a teammate";
+  $("#fix").hidden=false;$("#fix").disabled=false;$("#fix-note").hidden=true;$("#level-one-next").hidden=true;
   original=await race.audit(broken);
   display(original,false);
 }
@@ -100,18 +99,15 @@ async function fix() {
   $("#explanation").textContent="The repaired worker checks permission at dispatch, sends exactly once when allowed, and leaves reading enabled.";
   $("#fix-note").textContent=all?"All four synthetic cases pass. A real production worker needs its own integration tests.":"The repaired worker still failed. Inspect the trace.";
   $("#fix-note").hidden=false;$("#fix-note").tabIndex=-1;$("#fix-note").focus({preventScroll:true});
-  $("#product-next").hidden=false;
-}
-async function share() {
-  const result=found ? (attempted.size===1?"I found the missing test on my first try. Can you?":"I found the missing test. Can you?"):"This one caught me. Can you find the missing test?";
-  const message="Three opt-out tests passed in a fictional AI reading app. "+result+" https://thekidsai.github.io/consent-race/";
-  try{await navigator.clipboard.writeText(message);$("#share").textContent="Copied!";}
-  catch{window.prompt("Copy this challenge",message);}
+  if(all){
+    $("#level-one-next").hidden=false;
+    document.dispatchEvent(new CustomEvent("level-one-complete",{detail:{firstTry:found&&attempted.size===1}}));
+    $("#level-one-next").focus({preventScroll:true});
+    $("#level-one-next").scrollIntoView({block:"nearest",behavior:"instant"});
+  }
 }
 choices.forEach(b=>b.addEventListener("click",()=>guess(b.dataset.answer)));
 $("#try-another").addEventListener("click",()=>{const next=choices.find(b=>!b.disabled);if(next)next.focus();});
 $("#show-answer").addEventListener("click",()=>reveal(false));
 $("#fix").addEventListener("click",fix);
-$("#share").addEventListener("click",share);
-$("#reset").addEventListener("click",async()=>{await reset();choices[0].focus();});
 reset();
