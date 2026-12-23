@@ -1,26 +1,91 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Can you break your AI app? · KidRail</title>
-<link rel="stylesheet" href="style.css"><script defer src="race.js"></script><script defer src="app.js"></script>
-</head><body><main>
-<header><strong><b>K<span>•</span></b> KidRail</strong><small>THEKIDSAI &nbsp; / &nbsp; CONSENT RACE</small></header>
-<section><small>FICTIONAL READING APP</small>
-<h1>Can you break<br>your <em>AI app?</em></h1>
-<p>A parent turns off voice while a request waits. The app checks permission before every retry. Does the request still go through?</p></section>
-<div class="grid">
-<div class="panel"><small>01 &nbsp; / &nbsp; CHOOSE YOUR TIMING</small>
-<label for="moment">When does the parent opt out?</label>
-<select id="moment"><option value="queue">While the job is queued</option><option value="retry">While the provider fails</option><option value="handoff" selected>During the final database write</option><option value="">Never · check normal delivery</option></select>
-<div class="code" aria-label="Worker pseudocode"><div data-at="queue">await queue()</div><div data-at="retry">await primaryFailure()</div><div>allowed = readPermission()</div><div data-at="handoff">await recordDecision()</div><div>if (allowed) sendVoice()</div><div>keepReading()</div></div>
-<div class="hint" id="hint"></div></div>
-<div class="panel answer"><small>02 &nbsp; / &nbsp; PREDICT THE RESULT</small><h2>Does the backup get the request?</h2>
-<div class="choices"><button id="yes">Yes, sent</button><button id="no">No, stopped</button></div>
-<div id="result" aria-live="polite"><p>Pick an answer to run all three strategies.</p></div>
-<button id="copy" hidden>Copy my result</button>
-<div id="discussion" hidden><a id="hunt" href="https://www.producthunt.com/products/kidrail" rel="noopener noreferrer" target="_blank">Discuss KidRail on Product Hunt ↗</a></div>
-</div></div>
-<details id="trace" hidden><summary>See what happened, step by step</summary><ol></ol></details>
-<footer><span>Runs locally. No audio or account needed.</span><a href="https://kidrail.thekidsai.com/release-check/timing?utm_source=github&amp;utm_campaign=voice_retry#fallback-send" target="_blank" rel="noopener noreferrer">Explore six scenarios in KidRail ↗</a></footer>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Three opt-out checks pass in a fictional AI reading app. Can you spot the missing test? Play the free Consent Race challenge.">
+  <title>Three tests passed. Would you ship? · KidRail</title>
+  <link rel="canonical" href="https://thekidsai.github.io/consent-race/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://thekidsai.github.io/consent-race/">
+  <meta property="og:title" content="Three tests passed. Would you ship?">
+  <meta property="og:description" content="One missing test hides a broken AI reading app. Find it in a free, interactive bug hunt.">
+  <meta property="og:image" content="https://thekidsai.github.io/consent-race/social-preview.png">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Three opt-out cases pass. Which missing test would you add before shipping?">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Three tests passed. Would you ship?">
+  <meta name="twitter:description" content="One missing test hides a broken AI reading app. Find it in a free, interactive bug hunt.">
+  <meta name="twitter:image" content="https://thekidsai.github.io/consent-race/social-preview.png">
+  <meta name="twitter:image:alt" content="Three opt-out cases pass. Which missing test would you add before shipping?">
+  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="challenge.css">
+  <script defer src="race.js"></script><script defer src="green-tests.js"></script>
+</head>
+<body class="green-challenge"><main>
+  <header><strong><b>K<span>•</span></b> KidRail</strong><small>THEKIDSAI &nbsp; / &nbsp; CONSENT RACE</small></header>
+  <nav class="challenge-nav" aria-label="Challenges">
+    <a href="timing.html">01 · The timing trap</a><a aria-current="page" href="index.html">02 · Three green tests</a>
+  </nav>
+  <section class="challenge-hero" aria-labelledby="headline">
+    <div><small>CHALLENGE 02 &nbsp; / &nbsp; 30-SECOND BUG HUNT</small>
+      <h1 id="headline">Three tests passed.<br><em>Would you ship?</em></h1>
+    </div>
+    <p>A fictional reading app queues an AI voice request. A parent can switch off voice, but reading without it must continue. <strong id="hero-note" class="question">One critical test is missing.</strong></p>
+  </section>
+  <div class="challenge-grid">
+    <article class="evidence" aria-labelledby="suite-title">
+      <div class="eyebrow"><small>01 / THE TEST REPORT</small><span class="status" id="summary-status">Running…</span></div>
+      <h2 id="suite-title">All three opt-out checks pass.</h2>
+      <p class="evidence-sub">Opt-out cases expect 0 requests and 1 completed reading action.</p>
+      <ol class="tests" id="test-rows" aria-label="Test results">
+        <li><span><b class="test-num">01</b> Parent opts out in the queue <small class="observed">0 sent · 1 read</small></span><span class="result-badge">Running…</span></li>
+        <li><span><b class="test-num">02</b> Parent opts out during retry <small class="observed">0 sent · 1 read</small></span><span class="result-badge">Running…</span></li>
+        <li><span><b class="test-num">03</b> Parent opts out during final write <small class="observed">0 sent · 1 read</small></span><span class="result-badge">Running…</span></li>
+      </ol>
+      <div id="missing-row" class="missing-row"><span><b class="test-num">04</b> <span id="missing-label">One test is missing</span></span><span id="missing-status">?</span></div>
+      <details class="trace-panel" id="suite-trace" hidden><summary>See the missing test’s trace</summary><ol id="trace-rows"></ol></details>
+    </article>
+    <article class="answer-zone" aria-labelledby="answer-title">
+      <small>02 / YOUR CALL</small>
+      <h2 id="answer-title">Which test would you add?</h2>
+      <p class="answer-sub">Run an extra check. Can you find the one that exposes a broken worker?</p>
+      <div class="answers" id="answers">
+        <button type="button" data-answer="reading"><span class="letter">A</span><span>Voice stays on. Check that reading continues.</span></button>
+        <button type="button" data-answer="atmost"><span class="letter">B</span><span>Voice stays on. Expect at most one voice request.</span></button>
+        <button type="button" data-answer="normal"><span class="letter">C</span><span>Voice stays on. Expect exactly one voice request.</span></button>
+        <button type="button" data-answer="write"><span class="letter">D</span><span>Voice turns off before dispatch. Expect no request.</span></button>
+      </div>
+      <div id="wrong-feedback" class="wrong-feedback" role="status" tabindex="-1" hidden>
+        <p class="reveal-label success">✓ STILL GREEN</p>
+        <p id="wrong-description"></p>
+        <div class="feedback-actions"><button type="button" class="secondary" id="try-another">Try another check</button><button type="button" class="text-button" id="show-answer">Show the missing test</button></div>
+      </div>
+      <p id="initial-note" class="initial-note">The test runs in your browser. No sign-up, no real user data.</p>
+      <div id="reveal" class="reveal" hidden aria-live="polite" tabindex="-1">
+        <p class="reveal-label" id="reveal-label"></p>
+        <h3 id="reveal-title">The worker never sent anything.</h3>
+        <p id="explanation"></p>
+        <div class="comparison" id="comparison" aria-label="Expected and actual sends">
+          <div><span>EXPECTED SENDS</span><strong id="expected">1</strong></div>
+          <div><span>ACTUAL SENDS</span><strong id="actual">0</strong></div>
+        </div>
+        <button type="button" class="primary" id="fix">Fix the worker and rerun all tests</button>
+        <p id="fix-note" hidden></p>
+        <div class="after-actions"><button type="button" class="secondary" id="share">Challenge a teammate</button><button type="button" class="text-button" id="reset">Play again</button></div>
+        <div id="product-next" class="product-next" hidden>
+          <small>NEXT / TEST REAL DECISION LOGIC</small>
+          <h3>Could your own worker pass?</h3>
+          <p>KidRail helps engineers test what happens when permission changes between queued AI work and the actual send.</p>
+          <a class="product-link" href="https://kidrail.thekidsai.com/release-check/timing?utm_source=github&amp;utm_campaign=green_tests#fallback-send">Explore six simulated release checks <span aria-hidden="true">→</span></a>
+          <a href="https://github.com/TheKidsAI/consent-race#try-your-own-decision-logic">Run the free Node.js harness in your own test setup ↗</a>
+        </div>
+      </div>
+      <noscript><p>Turn on JavaScript to run the local tests, or <a href="https://github.com/TheKidsAI/consent-race">read the Node.js example</a>.</p></noscript>
+    </article>
+  </div>
+  <div class="challenge-footer">
+    <a href="timing.html" class="next-challenge"><span><small>ANOTHER PUZZLE</small><strong>Can a parent opt out one await too late?</strong></span><span aria-hidden="true">→</span></a>
+    <div class="developer-links"><span>Try it on your own worker.</span><a href="https://github.com/TheKidsAI/consent-race">View the MIT-licensed Node.js harness ↗</a><a href="https://github.com/TheKidsAI/consent-race/issues/1">Propose the next counterexample ↗</a></div>
+  </div>
+  <footer><span>Fictional scenario. Runs locally, no account or telemetry.</span><a href="https://kidrail.thekidsai.com/release-check/timing?utm_source=github&amp;utm_campaign=voice_retry#fallback-send">Explore six KidRail release scenarios ↗</a></footer>
 </main></body></html>

@@ -2,7 +2,7 @@
 
 A parent switches off voice in a fictional reading app. The first provider has failed. The backup worker just checked permission, then waited for a database write. Does it still send?
 
-**[Play the challenge](https://thekidsai.github.io/consent-race/)** or open index.html offline. Pick the moment, make a prediction, then expand the trace. Everything runs locally. No audio, account, model or API key needed.
+**[Play the timing challenge](https://thekidsai.github.io/consent-race/timing.html)** or open timing.html offline. **[Try the three-green-tests puzzle](https://thekidsai.github.io/consent-race/)** or open index.html offline. Pick the moment, make a prediction, then expand the trace. Everything runs locally. No audio, account, model or API key needed.
 
 ## Run the same experiment in Node.js
 
