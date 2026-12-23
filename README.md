@@ -14,6 +14,27 @@ Use Node 20 or newer. No install step.
 
 The demo deliberately shows failures. The check runs the adapter in worker.mjs. Add --json for a machine-readable trace. In check mode, 0 means all cases passed, 1 means an assertion failed and 2 means a worker exception or invalid option.
 
+## Can a broken worker pass all three opt-out checks?
+
+Run this from the repo root with Node 20 or newer. Predict the result before pressing Enter.
+
+```sh
+node --input-type=module <<'NODE'
+import race from './race.js'
+const results = await race.audit(async ({pause,keepReading}) => {
+  await pause('queue')
+  await pause('retry')
+  await pause('handoff')
+  keepReading()
+})
+console.table(results.map(({change,sent,reads,pass}) => ({
+  change: change ?? 'no opt-out', sent, reads, pass
+})))
+NODE
+```
+
+The worker never sends anything. It passes the first three checks because every one expects silence. Leave permission on and you’ll catch it. Now try the opposite mistake in worker.mjs. Send twice when permission is on. Which check catches that?
+
 ## Spoiler
 
 | Last permission check | Opt out in queue | During provider failure | During final write | No opt-out |
